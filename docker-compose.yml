@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  async-demo:
+    build:
+      context: ./AsyncDemoApi
+      dockerfile: Dockerfile
+    image: asyncdemoapi:latest
+    container_name: async_demo_api
+    ports:
+      - "5001:80"
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+
+  blocking-demo:
+    build:
+      context: ./BlockingDemoApi
+      dockerfile: Dockerfile
+    image: blockingdemoapi:latest
+    container_name: blocking_demo_api
+    ports:
+      - "5002:80"
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+
+networks:
+  default:
+    name: demo_network

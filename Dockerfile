@@ -1,0 +1,15 @@
+# Dockerfile (generic for AsyncDemoApi and BlockingDemoApi)
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY ["*.csproj", "./"]
+RUN dotnet restore
+COPY . .
+RUN dotnet publish -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+EXPOSE 80
+EXPOSE 443
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "AsyncDemoApi.dll"] 
+# Change the DLL name to BlockingDemoApi.dll if using the Dockerfile in BlockingDemoApi folder
